@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Light theme (default) ── */
+  :root {
+    --color-background: 255 255 255;
+    --color-surface: 255 255 255;
+    --color-surface-raised: 249 250 251;
+    --color-foreground: 17 24 39;
+    --color-foreground-muted: 107 114 128;
+    --color-border: 229 231 235;
+    --color-ring: 99 102 241;
+  }
+
+  /* ── Dark theme ── */
+  .dark {
+    --color-background: 10 10 10;
+    --color-surface: 20 20 20;
+    --color-surface-raised: 38 38 38;
+    --color-foreground: 245 245 245;
+    --color-foreground-muted: 163 163 163;
+    --color-border: 38 38 38;
+    --color-ring: 129 140 248;
+  }
+
+  /* ── Base typography ── */
+  body {
+    @apply font-sans bg-background text-foreground antialiased;
+    line-height: 1.6;
+  }
+
+  /* Modular scale ~1.25 ratio: 1rem → 1.25 → 1.563 → 1.953 → 2.441 */
+  h1 {
+    @apply text-4xl font-semibold leading-tight tracking-tight;
+    /* ~2.441rem */
+  }
+
+  h2 {
+    @apply text-3xl font-semibold leading-tight;
+    /* ~1.953rem */
+  }
+
+  h3 {
+    @apply text-2xl font-medium leading-snug;
+    /* ~1.563rem */
+  }
+
+  h4 {
+    @apply text-xl font-medium leading-snug;
+    /* ~1.25rem */
+  }
+
+  /* ── Links ── */
+  a {
+    @apply text-primary-600 transition-colors duration-150 ease-out;
+  }
+
+  a:hover {
+    @apply text-primary-700;
+  }
+
+  /* ── Form controls ── */
+  input,
+  select,
+  textarea {
+    @apply border border-border rounded bg-surface text-foreground px-3 py-2 text-sm transition-shadow duration-150 ease-out;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply outline-none ring-2 ring-ring;
+  }
+
+  /* ── Selection ── */
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
+  }
+
+  /* ── Focus-visible ── */
+  :focus-visible {
+    @apply outline-2 outline-primary-500 outline-offset-2;
+  }
+
+  /* ── Reduced motion ── */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

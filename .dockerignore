@@ -1,0 +1,11 @@
+.git
+node_modules
+dist
+build
+.env
+.env.*
+.DS_Store
+*.log
+.vscode
+.idea
+README.md
